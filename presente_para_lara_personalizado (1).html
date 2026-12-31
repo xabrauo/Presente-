@@ -18,7 +18,9 @@ main{max-width:900px;margin:auto;padding:18px 15px 60px}section{margin:25px 0;pa
 .note{background:#fff3c9;border-radius:17px;padding:17px;line-height:1.6;position:relative}.note:after{content:"✦";position:absolute;right:13px;top:7px;color:#d4a94c}
 .song{background:linear-gradient(135deg,#eee7ff,#fff0f6);border-radius:20px;padding:18px;line-height:1.5}.song a{display:inline-block;text-decoration:none;margin-top:10px;color:#8054a4;font-weight:850;border:1px solid #d8c5ee;border-radius:999px;padding:10px 15px;background:#fff9}
 .quiz-box{background:linear-gradient(145deg,#fff5fa,#f5f0ff);border:1px solid #edd9ee;border-radius:20px;padding:17px;margin:14px 0}.quiz-box h3{font: bold 1.18rem Georgia,serif;color:#a66c9a;margin:0 0 12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{border:1px solid #edcfdf;background:#fff;border-radius:14px;padding:12px 10px;color:#76566e;font-weight:750;cursor:pointer;text-align:left;min-height:52px}.answer:active{transform:scale(.98)}.feedback{display:none;margin-top:12px;padding:12px 13px;background:#fff;border-radius:13px;color:#875b7b;line-height:1.5}.feedback.show{display:block;animation:rise .3s ease}.final{background:linear-gradient(135deg,#a28ad1,#e88eb5);color:white;text-align:center}.final h2{color:white}.final p{line-height:1.65}.secret{display:none;margin-top:13px;background:#fff8f3;color:#805775;border-radius:15px;padding:15px;line-height:1.6}.secret.show{display:block;animation:rise .35s ease}
-.modal{position:fixed;inset:0;z-index:20;background:#38283bbd;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:420px;width:100%;background:#fff9f5;border-radius:24px;padding:23px;text-align:center;box-shadow:0 20px 60px #0003;animation:rise .25s}.modal-card h3{font: bold 1.5rem Georgia,serif;color:#d96d9b}.close{float:right;border:0;background:#f8e4ee;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:20;background:#38283bbd;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-card{max-width:420px;width:100%;background:#fff9f5;border-radius:24px;padding:23px;text-align:center;box-shadow:0 20px 60px #0003;animation:rise .25s}.modal-card h3{font: bold 1.5rem Georgia,serif;color:#d96d9b}.modal-card{max-height:92svh;overflow:auto}#modalPhoto img{max-width:100%;max-height:38svh;border-radius:18px;display:block;margin:0 auto}.emojao{font-size:4rem;animation:bob 1.6s ease-in-out infinite}
+.coracao{position:fixed;z-index:30;pointer-events:none;line-height:1;animation:voa var(--t) ease-out forwards}@keyframes voa{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.3) rotate(var(--r))}}
+.close{float:right;border:0;background:#f8e4ee;border-radius:50%;width:34px;height:34px;cursor:pointer}
 footer{text-align:center;color:#a48a9b;font-size:.8rem;padding:20px}
 @media(min-width:650px){section{padding:28px}.grid,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery{grid-template-columns:repeat(5,minmax(0,1fr))}.polaroid img{height:170px}}
 </style></head>
@@ -33,8 +35,8 @@ footer{text-align:center;color:#a48a9b;font-size:.8rem;padding:20px}
 <main>
 <section id="cantinho"><h2>Um mundinho pra você 🌷</h2><p class="sub">Tem um pouquinho das coisas que você gosta e algumas surpresas. Toca nos quadrinhos!</p>
 <div class="grid">
-<button class="tile" onclick="modal('🐱 Um oi da Hello Kitty','Um lacinho, um coração e um oi bem grandão. Espero que esse cantinho te faça sorrir, nem que seja só um pouquinho. ♡')"><span>🐱🎀</span><b>Um oi fofinho</b><small>Com laços e carinho.</small></button>
-<button class="tile" onclick="modal('🍮 Pompompurin','Um lembrete amarelinho: que nunca faltem motivos pra sorrir, dias leves e coisinhas gostosas no seu caminho!')"><span>🍮🐶</span><b>Um carinho amarelinho</b><small>Um cantinho bem Pompompurin.</small></button>
+<button class="tile" onclick="modal('🐱 Um oi da Hello Kitty','Um lacinho, um coração e um oi bem grandão. Espero que esse cantinho te faça sorrir, nem que seja só um pouquinho. ♡',{foto:'hello-kitty',emoji:'🐱👋'})"><span>🐱🎀</span><b>Um oi fofinho</b><small>Com laços e carinho.</small></button>
+<button class="tile" onclick="modal('🍮 Pompompurin','Um lembrete amarelinho: que nunca faltem motivos pra sorrir, dias leves e coisinhas gostosas no seu caminho!',{foto:'pompompurin',emoji:'🍮'})"><span>🍮🐶</span><b>Um carinho amarelinho</b><small>Um cantinho bem Pompompurin.</small></button>
 <button class="tile" onclick="modal('💜 Borahae!','Um pedacinho roxo, cheio de estrelas, porque BTS também tinha que aparecer nesse presentinho. 💜')"><span>💜✨</span><b>Um cantinho roxinho</b><small>Um aceno especial pra BTS.</small></button>
 <button class="tile" onclick="modal('🎀 Barbie mood','Um pouquinho de rosa, brilho e glamour — porque hoje o mundinho é seu e você merece ser a estrela dele.')"><span>🎀💅</span><b>Seu momento Barbie</b><small>Rosa, brilho e autoestima.</small></button>
 <button class="tile" onclick="modal('💗 Uma verdade','Eu gosto de como a sua presença muda o clima das coisas. Às vezes, só estar pertinho de você já deixa o dia muito melhor.')"><span>💗</span><b>Uma verdade minha</b><small>Essa aqui é de coração.</small></button>
@@ -79,15 +81,44 @@ footer{text-align:center;color:#a48a9b;font-size:.8rem;padding:20px}
 </section>
 <section class="final" id="ano"><div style="font-size:2rem">✨ 🎆 💜 🎀</div><h2>Feliz Ano Novo, meu benzinho!</h2>
 <p>Queria poder estar pertinho de você nessa virada, mas já que não vai dar, preparei esse pedacinho pra te acompanhar daí. Que seu novo ano seja leve, bonito, cheio de conquistas, risadas e motivos pra ficar feliz. E espero continuar fazendo parte de vários desses momentos.</p>
-<button class="btn" style="background:white;color:#a56a9b" onclick="document.getElementById('last').classList.toggle('show')">Tem mais uma coisinha… 💝</button>
+<button class="btn" style="background:white;color:#a56a9b" onclick="document.getElementById('last').classList.toggle('show');coracoes(this)">Tem mais uma coisinha… 💝</button>
 <div class="secret" id="last">Obrigado por deixar meus dias mais coloridos, Meu bem. Gosto muito de você e espero que a gente ainda vivencie muitos momentos bons, muitos rolês e muitas fotinhas nossas juntos. Um beijão e que em 2027 a gente aproveite todas as datas especiais juntinhos, e um feliz ano novo! ♡</div>
 </section>
 <section id="apelido"><h2>Um apelido só nosso 🤫</h2><p class="sub">Tem uma coisinha que só aparece quando você toca aqui…</p><button class="btn" onclick="document.getElementById('nicknameSecret').classList.toggle('show')">Toca aqui, meu benzinho 💗</button><div class="secret" id="nicknameSecret">Bjs minha maconhazinha, tô MORTO de saudades de ti 😚💗</div></section>
 <footer>feito com carinho, especialmente pro meu benzinho ♡</footer>
 </main>
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><p id="modalBody" style="line-height:1.6"></p><button class="btn" onclick="closeModal()">Voltar pro presentinho ♡</button></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()">×</button><h3 id="modalTitle"></h3><div id="modalPhoto"></div><p id="modalBody" style="line-height:1.6"></p><button class="btn" onclick="closeModal()">Voltar pro presentinho ♡</button></div></div>
 <script>
-function modal(t,b){document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').textContent=b;document.getElementById('modal').classList.add('show')}
+function mostrarFoto(nome,emoji){
+  const caixa=document.getElementById('modalPhoto'),formatos=['gif','png','jpg','jpeg','webp'];
+  const reserva=document.createElement('div');reserva.className='emojao';reserva.textContent=emoji;caixa.replaceChildren(reserva);
+  const img=new Image();let i=0;img.alt=nome;
+  img.onload=()=>{if(reserva.parentElement===caixa)caixa.replaceChildren(img)};
+  img.onerror=()=>{if(++i<formatos.length)img.src=nome+'.'+formatos[i]};
+  img.src=nome+'.'+formatos[0];
+}
+function modal(t,b,extra){
+  document.getElementById('modalTitle').textContent=t;document.getElementById('modalBody').textContent=b;
+  document.getElementById('modalPhoto').replaceChildren();
+  if(extra){mostrarFoto(extra.foto,extra.emoji)}
+  document.getElementById('modal').classList.add('show')
+}
 function closeModal(){document.getElementById('modal').classList.remove('show')}
+function coracoes(botao){
+  const r=botao.getBoundingClientRect(),tipos=['💗','💖','💝','💕','💜','🩷'];
+  for(let i=0;i<70;i++){
+    const c=document.createElement('span');c.className='coracao';c.textContent=tipos[i%tipos.length];
+    const ang=Math.random()*Math.PI*2,dist=80+Math.random()*Math.min(innerWidth,500)*.6;
+    c.style.left=r.left+r.width/2+'px';c.style.top=r.top+r.height/2+'px';
+    c.style.fontSize=14+Math.random()*24+'px';
+    c.style.setProperty('--x',Math.cos(ang)*dist+'px');
+    c.style.setProperty('--y',Math.sin(ang)*dist-120+'px');
+    c.style.setProperty('--r',(Math.random()*80-40)+'deg');
+    c.style.setProperty('--t',1.2+Math.random()*1.3+'s');
+    c.style.animationDelay=Math.random()*.35+'s';c.style.opacity=0;
+    c.addEventListener('animationend',()=>c.remove());
+    document.body.appendChild(c);
+  }
+}
 function quizAnswer(id,message){const el=document.getElementById(id);el.textContent=message;el.classList.add('show')}
 </script></body></html>
